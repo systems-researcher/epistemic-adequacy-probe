@@ -3,7 +3,9 @@
 > **Read the full technical report:** [report/REPORT.md](report/REPORT.md)
 
 First probe of the research programme set out in the companion paper
-(“Models as Governed Interfaces for AI-Native MBSE”, under review): does
+(“Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and
+Write-Side Admissibility”, MODELS 2026 NIER track,
+[doi:10.1145/3822455.3838783](https://doi.org/10.1145/3822455.3838783)): does
 epistemic metadata, beyond structured model access alone, change how an AI
 consumer answers derivation-style questions over an MBSE model? The probe
 converts the companion paper's central design claim into a first measured
@@ -128,11 +130,19 @@ header for the full options.
 
 MIT for the harness, instrument, sidecars, synthetic model, report, and results; the one
 verbatim Apollo excerpt is MPL-2.0 (Airbus). See [LICENSE.md](LICENSE.md). Citation
-metadata is in [CITATION.cff](CITATION.cff). Authorship is withheld for double-blind
-review.
+metadata is in [CITATION.cff](CITATION.cff).
+
+If you use this probe, instrument, or results, please cite the companion paper:
+
+> Jason D. Gower, Michael J. de C. Henshaw, and Siyuan Ji. 2026. Models as
+> Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and Write-Side
+> Admissibility. In *Proceedings of the ACM/IEEE 29th International Conference
+> on Model Driven Engineering Languages and Systems (MODELS 2026), New Ideas
+> and Emerging Results Track*, Málaga, Spain, 4–9 October 2026. ACM.
+> [doi:10.1145/3822455.3838783](https://doi.org/10.1145/3822455.3838783)
 
 ## Support & contact
 
-During review, reach the authors through the double-blind review system; direct
-contact and a security/support address will be restored on de-anonymisation. To
-report a problem with the artefact, please route it through the review channel.
+Please [open an issue](https://github.com/systems-researcher/epistemic-adequacy-probe/issues)
+for questions, bug reports, or problems reproducing the results. Issues are the
+preferred channel for all correspondence about the artefact.

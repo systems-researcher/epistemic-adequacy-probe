@@ -1,8 +1,12 @@
 Epistemic Adequacy Consumption Probe (Apollo 11 SysML v2)
-Copyright (c) 2026 [authors anonymised for double-blind review]
+Copyright (c) 2026 Jason D. Gower, Michael J. de C. Henshaw, Siyuan Ji
 
 This artefact is released under the MIT License (see LICENSE.md), with the
-single exception noted below. Authorship is withheld pending de-anonymisation.
+single exception noted below.
+
+It is the companion artefact to "Models as Governed Interfaces for AI-Native
+MBSE: Read-Side Adequacy and Write-Side Admissibility", published in the NIER
+track of MODELS 2026 (doi:10.1145/3822455.3838783).
 
 Third-party component
 ---------------------

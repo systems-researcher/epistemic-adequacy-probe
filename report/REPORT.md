@@ -1,9 +1,11 @@
 # What an AI Consumer Cannot Learn from an Engineering Model: A Consumption Probe over the Public Apollo 11 SysML v2 Reconstruction
 
 **Technical report, version 1.0, 2026-06-10.**
-Authors anonymised for double-blind review. Companion artefact to the paper
+Jason D. Gower, Michael J. de C. Henshaw, and Siyuan Ji, Loughborough
+University, Loughborough, United Kingdom. Companion artefact to the paper
 *"Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and
-Write-Side Admissibility"* (under review; "the companion paper" hereafter).
+Write-Side Admissibility"* (MODELS 2026, NIER track; "the companion paper"
+hereafter).
 
 ## Abstract
 
@@ -683,9 +685,12 @@ that argument holds; the write side is the next experiment.
    [github.com/airbus/apollo-11-sysml-v2](https://github.com/airbus/apollo-11-sysml-v2),
    commit [`6e9c93fe7d80c5ca3534bb14b10ab374a643ef2d`](https://github.com/airbus/apollo-11-sysml-v2/commit/6e9c93fe7d80c5ca3534bb14b10ab374a643ef2d)
    (MPL-2.0).
-2. Anonymised authors. *Models as Governed Interfaces for AI-Native MBSE:
-   Read-Side Adequacy and Write-Side Admissibility.* Under review (the
-   companion paper; no public link while anonymised).
+2. J. D. Gower, M. J. de C. Henshaw, and S. Ji. *Models as Governed Interfaces
+   for AI-Native MBSE: Read-Side Adequacy and Write-Side Admissibility.* In
+   Proceedings of the ACM/IEEE 29th International Conference on Model Driven
+   Engineering Languages and Systems (MODELS 2026), New Ideas and Emerging
+   Results Track, Málaga, Spain, 4–9 October 2026. ACM (the companion paper).
+   [doi:10.1145/3822455.3838783](https://doi.org/10.1145/3822455.3838783)
 3. R. E. Bilstein. *Stages to Saturn: A Technological History of the
    Apollo/Saturn Launch Vehicles.* NASA SP-4206, 1980 (pp. 192–193
    for the 1961 engine-count deliberation: Rosen committee report of

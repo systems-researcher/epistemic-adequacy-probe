@@ -5,7 +5,7 @@ Two licences apply to this repository.
 **Harness, instrument, sidecars, synthetic model, report, results**
 (everything except the file listed below): MIT License.
 
-Copyright (c) 2026 [authors anonymised for review]
+Copyright (c) 2026 Jason D. Gower, Michael J. de C. Henshaw, Siyuan Ji
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
