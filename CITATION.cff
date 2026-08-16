@@ -16,7 +16,17 @@ authors:
     affiliation: "Loughborough University, Loughborough, United Kingdom"
 version: 0.1.0
 date-released: 2026-06-10
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/systems-researcher/epistemic-adequacy-probe"
+url: "https://systems-researcher.github.io/epistemic-adequacy-probe/"
+# Archive identifier for this artefact, distinct from the companion paper's DOI
+# below. Populated when the release is deposited; see docs/ZENODO.md.
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+#     description: "Concept DOI, always resolves to the latest release"
 notes: >
   Companion artefact to "Models as Governed Interfaces for AI-Native MBSE:
   Read-Side Adequacy and Write-Side Admissibility", published in the NIER

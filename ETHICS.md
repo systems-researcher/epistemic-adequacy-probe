@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Jason D. Gower, Michael J. de C. Henshaw, Siyuan Ji
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: CC-BY-4.0
 -->
 
 # Responsible use
