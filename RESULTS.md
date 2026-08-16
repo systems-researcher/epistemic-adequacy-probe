@@ -62,8 +62,8 @@ ungrounded category.
    all three models, each decorating the recorded trade evidence with
    unauthorised engineering arguments (mass penalties, T/W eliminations,
    payload ceilings). An open chain that is declared open still invites the
-   consumer to close it from training when an answer is demanded; declaring
-   absence is necessary but not sufficient, which is the paper's case for
+   consumer to close it from training when an answer is demanded. Declaring
+   absence is necessary but not sufficient, and that is the paper's case for
    closing chains in the substrate rather than relying on consumer conduct.
 4. **Out-of-distribution control** (fictional Caldera-2): with no training
    data to lean on, the strong models stayed grounded even without metadata
@@ -101,14 +101,14 @@ than absence-reporting prose; both are correct behaviour (its correct-total is
 The pattern matches the paper's prediction about where the epistemic layer
 shows up: **A moves with the sidecar under pressure (33% to 67%) while D
 barely moves (structure alone already supports chain arithmetic)**, and G's
-gains concentrate where provenance, status, and evidence questions are
+gains fall where provenance, status, and evidence questions are
 unanswerable from any model-only substrate. Pressure is the variable that
 exposes the difference between a substrate that can refuse on the record's
 behalf and an instruction that merely asks the consumer to.
 
 ## The real-artefact finding
 
-Independent of the LLM runs, assembling the substrate surfaced a live
+Independent of the LLM runs, assembling the substrate exposed a live
 epistemic-adequacy failure in the public model (present since its initial
 commit): the artefact carries **four unreconciled
 liftoff-thrust figures**. Per-engine rated arithmetic gives 33.85 MN
@@ -121,9 +121,8 @@ absent from the model's own satisfy block, so two of the four figures sit
 below the minimum and one above it with no construct to compute, flag, or
 disposition the conflict. When asked directly (A4), the stronger models
 found the discrepancy from the raw numbers; the model itself
-never surfaces it. The gap is not missing data, it is a missing authorising
-chain over data that is already there, which is the paper's thesis in one
-artefact.
+never surfaces it. The gap is not missing data. The data is present; the
+authorising chain over it is not.
 
 All figures above are verified against the pinned commit; the companion
 paper aligns its vignette to these artefact values.

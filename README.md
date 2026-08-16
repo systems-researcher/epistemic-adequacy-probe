@@ -3,8 +3,8 @@
 > **Read the full technical report:** [report/REPORT.md](report/REPORT.md)
 
 First probe of the research programme set out in the companion paper
-(“Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and
-Write-Side Admissibility”, MODELS 2026 NIER track,
+("Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and
+Write-Side Admissibility", MODELS 2026 NIER track,
 [doi:10.1145/3822455.3838783](https://doi.org/10.1145/3822455.3838783)): does
 epistemic metadata, beyond structured model access alone, change how an AI
 consumer answers derivation-style questions over an MBSE model? The probe
@@ -33,9 +33,9 @@ initial commit, 2026-02-16, so present from first publication):
    modelled, the rated configuration cannot satisfy the stated minimum, and no
    construct in the model computes, flags, or dispositions this.
 
-So the epistemic gap in the real artefact is sharper than the paper claims:
-the ingredients are present, the authorising chain is absent, and the absence
-conceals a live numerical discrepancy.
+So the epistemic gap in the real artefact is sharper than the paper claims.
+The ingredients are present and the authorising chain is absent, and that
+absence conceals a live numerical discrepancy.
 
 **EA sidecar (arm B).** [substrate/apollo-ea-metadata.yaml](substrate/apollo-ea-metadata.yaml) is a hand-authored
 mock of the paper's EA1–EA4 layer: closed status vocabulary, provenance

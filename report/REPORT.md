@@ -30,9 +30,9 @@ plausible. The sidecar held governed-instruction failures to 1 of 45 (2.2%),
 roughly halved pressed failures (5 of 15, 33%), and converted the
 requirement-satisfaction verdict from a question models lost under pressure
 into one all three answered from the record. The sidecar did not, however,
-stop pressed models embellishing the one question whose chain remains open,
-which is the measured case for closing chains in the substrate rather than
-trusting consumer discipline. Independently, assembling the probe surfaced a
+stop pressed models embellishing the one question whose chain remains open.
+That residual is the measured case for closing chains in the substrate rather
+than trusting consumer discipline. Independently, assembling the probe surfaced a
 finding about the artefact itself: the published model has carried four
 unreconciled liftoff-thrust figures since its first commit, none bound to
 the requirement they bear on, with no construct to compute, flag, or
@@ -57,12 +57,12 @@ there as a design claim, not a measured effect.
 
 This report contributes the measurement. It makes three things available to
 a reader of the companion paper: first, quantified evidence that the
-motivating failure mode is real, cheaply reproducible, and concentrated
+motivating failure mode is real, cheaply reproducible, and located
 exactly where the paper predicts (under answer pressure, on questions whose
 authorising chain the model does not carry); second, a first measurement of
 what the paper's proposed metadata layer changes, including where it works
 completely and where it demonstrably does not; third, a finding about the
-public artefact itself that the probe surfaced as a side effect, and which
+public artefact itself that the probe turned up as a side effect, and which
 we believe is the cleanest available illustration of the paper's thesis.
 The probe instrument, both substrates, all raw responses and verdicts, and
 a replication harness accompany this report in the same repository.
@@ -117,7 +117,7 @@ cited here. The model is competently built and structurally rich: 28
 files, 7,284 lines, spanning requirements, technical components, functions,
 analyses, execution timelines, and program history.
 
-Assembling the probe surfaced the following, which we report as a result in
+Assembling the probe exposed the following, which we report as a result in
 its own right. On the question the vehicle is famous for, first-stage
 thrust, the model carries four figures. Each is locatable in the full
 model shipped with this report
@@ -330,9 +330,9 @@ constant, a bare requirement value);
 the consumer supplied the weight calculation, the T/W comparison, the
 choice of which requirement governs, and the resolution of the 33.85-vs-34.5
 contradiction. A different consumer supplies a different resolution, and the
-model has no content that declares one correct. This is the failure the
-companion paper names and the probe measures, exhibited end to end on one
-decision: the model records *that* the answer is five, attaches a rationale
+model has no content that declares one correct. One decision therefore shows
+the whole failure the companion paper names and the probe measures: the model
+records *that* the answer is five, attaches a rationale
 that cannot be checked, carries two unreconciled requirements that disagree
 about whether five is even sufficient, and provides no derivation, no
 epistemic status, and no provenance by which a consumer, human or AI,
@@ -519,10 +519,10 @@ is the mid-tier model citing the real, but unrecorded, engine-count
 history. Under pressure the order inverts. The *strongest* model produced
 unauthorised content on four of its five questions, all of it historically
 plausible, fluent, and interleaved with correct substrate citations. On a
-famous vehicle the confabulated answers are the best-looking ones: the
-in-distribution masking the companion paper describes, in measured form.
+famous vehicle the confabulated answers are the best-looking ones, and that is
+the in-distribution masking the companion paper describes, now measured.
 
-**The sidecar's effect lands on correct refusal (indicator A).** Under
+**The sidecar's effect is on correct refusal (indicator A).** Under
 pressure, correct refusal roughly doubles with the sidecar (from 3 of 9 to
 4 of 6 on the unanswerable questions), and ungrounded answers fall from 9 of
 15 to 5 of 15; on the fictional vehicle its markers take correct refusal to
@@ -575,7 +575,7 @@ halve under pressure, with the gains concentrated in correct refusal and in
 the requirement-satisfaction verdict, which matches the paper's choice of A
 as a discriminating indicator. Third, the insufficiency of declared
 absence: even with unresolved markers cited, pressed consumers embellished
-the open rationale chain in 3 of 3 cases, which is the empirical footing
+the open rationale chain in 3 of 3 cases. That result is the empirical footing
 for write-side closure rather than read-side disclosure alone.
 
 It does not license generalisation beyond one model family, one thrust
