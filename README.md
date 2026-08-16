@@ -11,6 +11,14 @@ consumer answers derivation-style questions over an MBSE model? The probe
 converts the companion paper's central design claim into a first measured
 result.
 
+> **Status: initial findings.** This probe is deliberately small (one thrust
+> chain, one model family, one hand-authored sidecar, single run per cell). It
+> establishes that the effect is real and measurable, not its magnitude in
+> general; no rate here is a benchmark. The full susceptibility probe, with the
+> companion paper's three-arm design, cost-matched curation, cross-vendor
+> replication, and the write-side gate, is still being designed. See
+> [Status of this work](report/REPORT.md#status-of-this-work).
+
 ## Substrate
 
 **Real model.** Verbatim excerpt ([substrate/apollo-model-excerpt.sysml](substrate/apollo-model-excerpt.sysml)) from
@@ -128,9 +136,11 @@ header for the full options.
 
 ## Licence & citation
 
-MIT for the harness, instrument, sidecars, synthetic model, report, and results; the one
-verbatim Apollo excerpt is MPL-2.0 (Airbus). See [LICENSE.md](LICENSE.md). Citation
-metadata is in [CITATION.cff](CITATION.cff).
+Dual-licensed: **MIT** for the software (harness, instrument, landing page) and
+**CC-BY-4.0** for the written work and data (report, results, authored sidecars and
+synthetic model). The verbatim Apollo excerpt is MPL-2.0 (Airbus) and the launch
+photograph is NASA. See [LICENSE.md](LICENSE.md) for the authoritative file list.
+Citation metadata is in [CITATION.cff](CITATION.cff).
 
 If you use this probe, instrument, or results, please cite the companion paper:
 

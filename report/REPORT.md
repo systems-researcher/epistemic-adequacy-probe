@@ -41,6 +41,27 @@ family, and its judge is criterion-referenced; an independent cross-family
 judge (DeepSeek-V4 Flash), run five times, reproduces the grounded-versus-not
 verdict on ~80% of answers, and we state these and other limits in Section 7.
 
+## Status of this work
+
+These are initial findings. This probe is deliberately small: one thrust
+chain, one model family, one hand-authored sidecar, fifteen questions, and a
+single run per cell. Its purpose is to establish that the consumer-fills-gaps
+failure mode is real, reproducible on a public artefact, and responsive to
+epistemic metadata in the predicted direction. It is not sized to estimate the
+magnitude of that effect in general, and no rate reported here should be read
+as a benchmark for any model or for MBSE consumption at large.
+
+The full susceptibility probe is still being designed. It extends this work
+along the axes Section 6 and Section 7 identify as open: the companion paper's
+complete three-arm design with cost-matched curation, so that the metadata
+arm is not confounded by experimenter authorship; cross-vendor replication
+through the included harness, so that results are not tied to one model
+family; a broader question set over more than one derivation chain; multiple
+runs per cell with prompt-sensitivity sweeps; and the write-side gate
+experiment required to measure F, the participation-side indicator this probe
+cannot address at all. Readers should treat what follows as a direction and a
+reusable method rather than a settled measurement.
+
 ## 1 Introduction
 
 SysML v2 makes a systems model addressable to software: textual syntax, a
@@ -660,9 +681,11 @@ with an independent cross-family judge and reports inter-judge agreement
 ([judge-recheck.json](../results/judge-recheck.json), §7 and Appendix A.1). The harness reproduces the design, not the exact run: the
 original execution used an equivalent internal orchestrator with identical
 prompts and schemas. Licensing ([LICENSE.md](../LICENSE.md)) is MIT for
-the instrument and harness; the Apollo excerpt and concatenation remain
-[MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/), copyright Airbus, with
-pinned provenance.
+the instrument and harness and
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) for this report, the
+recorded results, and the authored sidecars; the Apollo excerpt and
+concatenation remain [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/),
+copyright Airbus, with pinned provenance.
 
 ## 9 Conclusion
 

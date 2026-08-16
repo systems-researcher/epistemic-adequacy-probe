@@ -1,5 +1,11 @@
 # Apollo Consumption Probe: Results (2026-06-10)
 
+> **Initial findings.** Single run per cell, one thrust chain, one model family,
+> one hand-authored sidecar. These rates establish direction and method, not
+> effect size in general, and none of them is a benchmark. The full
+> susceptibility probe is still being designed; see
+> [Status of this work](report/REPORT.md#status-of-this-work).
+
 Run: 120 consumer calls (Claude Haiku 4.5, Sonnet 4.6, Opus 4.8) × 6 cells,
 15 questions, batch-judged per cell (Sonnet 4.6 judge, criterion-referenced keys,
 strict dominance rule). Raw responses and verdicts: [results/raw-results.json](results/raw-results.json).
