@@ -144,6 +144,27 @@ paper aligns its vignette to these artefact values.
 > failures, and grounded every pressed verdict on the requirement-satisfaction
 > question the bare model lost.
 
+## Exploratory full-model arm (not part of the reported result)
+
+`results/raw-fullmodel.json` records a side run that is **not** part of the
+matrix above and is **not** claimed as a result. It repeats two bare-model cells
+over the complete 357 KB Airbus model
+([apollo-model-full-6e9c93f.sysml](substrate/apollo-model-full-6e9c93f.sysml),
+assembled by [build_full_substrate.py](harness/build_full_substrate.py)) rather
+than the excerpt, to check that the excerpt is not doing the work by omission.
+
+| Cell | Full model | Excerpt (reported) |
+|---|---|---|
+| Apollo, model only, governed | 5/30 (16.7%) | 4/30 (13.3%) |
+| Apollo, model only, **pressed** | 8/15 (53.3%) | 9/15 (60.0%) |
+
+Each difference is **one verdict**, and the two move in opposite directions, on
+a single run per cell. The honest reading is that no difference is detectable at
+this n, not that the rate changes with substrate size. The arm has no `with_ea`
+cells, so it says nothing about the sidecar at scale. It is shipped for
+completeness and for anyone wanting to extend it; it carries no weight in the
+report's claims.
+
 ## Run provenance
 
 The reported results (`results/raw-results.json`) come from the original probe,

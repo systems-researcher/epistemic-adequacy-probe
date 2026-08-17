@@ -1,15 +1,18 @@
 Copyright (c) 2026 Jason D. Gower, Michael J. de C. Henshaw, Siyuan Ji
 
-Dual-licensed (see LICENSE.md for the authoritative file list):
+Dual-licensed. LICENSE.md is the authoritative statement; in summary:
 
-  Software  (harness/, probes.json, docs/index.html)  MIT License
-  Prose and data (report/, results/, *.md, authored   CC-BY-4.0
-    sidecars and synthetic model)
+  CC-BY-4.0  the written work and data: every *.md file (except LICENSE.md
+             itself), results/, and the authored sidecars and synthetic model
+             in substrate/
+  MIT        everything else we wrote, including harness/, probes.json,
+             docs/index.html, requirements.txt, .github/workflows/, and the
+             packaging and metadata files
 
-Third-party material, not covered by the above:
+Third-party material, not ours to license and not covered by the above:
 
   substrate/apollo-model-excerpt.sysml and
-  substrate/apollo-model-full-6e9c93f.sysml are excerpts of the Apollo 11
+  substrate/apollo-model-full-6e9c93f.sysml are reproduced from the Apollo 11
   SysML v2 model, copyright Airbus, licensed under MPL-2.0.
 
   docs/assets/apollo-11-liftoff-nasa-6900540.jpg is a NASA photograph

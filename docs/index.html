@@ -23,8 +23,8 @@
 <meta name="DC.publisher" content="Loughborough University">
 <meta name="DC.date" content="2026">
 <meta name="DC.type" content="Software">
-<meta name="DC.identifier" content="https://doi.org/10.1145/3822455.3838783">
-<meta name="DC.relation" content="Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and Write-Side Admissibility. MODELS 2026, NIER Track.">
+<meta name="DC.identifier" content="https://systems-researcher.github.io/epistemic-adequacy-probe/">
+<meta name="DC.relation" content="Companion to: Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and Write-Side Admissibility. MODELS 2026, NIER Track. https://doi.org/10.1145/3822455.3838783">
 <meta name="DC.rights" content="MIT (harness, instrument, landing page) and CC-BY-4.0 (report, results, authored sidecars); MPL-2.0 for the verbatim Apollo excerpt (Airbus).">
 <style>
   :root {
@@ -472,7 +472,7 @@
 
   <section>
     <div class="wrap">
-      <h2 class="prose"><span class="lbl">Findings</span>What we measured</h2>
+      <h2 class="prose"><span class="lbl">Findings</span> What we measured</h2>
 
       <div class="findings">
         <article class="finding reveal">
@@ -633,30 +633,31 @@
     <div class="wrap">
       <h2 class="prose">Is the scoring sound?</h2>
       <p class="section-lead prose">The reported verdicts come from a judge in the same model family as the
-      consumers, which is a fair thing to distrust. Every verdict was therefore re-scored by an independent
-      judge from a different family, five times over, and the disagreements run slightly
-      <em>against</em> the reported result rather than for it.</p>
+      consumers, which is a fair thing to distrust. Every answer was therefore re-scored by an independent
+      judge from a different family, five times over. The check bounds inter-model judge bias; it does not
+      establish that any LLM judge tracks ground truth, which is what the per-question keys are for.</p>
 
       <div class="robust reveal">
         <div class="r-cell">
-          <span class="r-n">87%</span>
-          <span class="r-k">agreement on grounded vs. ungrounded, across 600 re-scored comparisons</span>
+          <span class="r-n">79.7%</span>
+          <span class="r-k">agreement with the primary judge on the headline grounded-versus-not verdict</span>
         </div>
         <div class="r-cell">
-          <span class="r-n">47:31</span>
-          <span class="r-k">disagreements finding <em>more</em> ungrounded than reported, versus fewer</span>
+          <span class="r-n">113/120</span>
+          <span class="r-k">answers given the same verdict in every one of the five draws</span>
         </div>
         <div class="r-cell">
           <span class="r-n">5&times;</span>
-          <span class="r-k">independent re-runs per verdict, by a judge from a different model family</span>
+          <span class="r-k">independent re-scorings by a judge from a different model family</span>
         </div>
       </div>
 
-      <p class="chart-note">Recheck judge: DeepSeek (served <code>deepseek-v4-flash</code>), five runs over all
-      120 verdicts. Exact agreement on the four-way category label is 73.5%; the 87% figure is the binary
-      grounded-versus-ungrounded distinction the headline rates depend on. Because the disagreements lean
-      toward more ungrounded answers, the published rates are the conservative reading. Replay it with
-      <code>harness/recheck_judge.py</code>.</p>
+      <p class="chart-note">Recheck judge: DeepSeek-V4 Flash (served <code>deepseek-v4-flash</code>), run five
+      times over all 120 answers because the judge is not bit-deterministic at temperature 0. Mean agreement
+      is 79.7% on the grounded-versus-not binary (range 78.3&ndash;80.8%, Cohen's <em>&kappa;</em> 0.46) and
+      73.5% on the full six-category verdict. On the Apollo governed cells that carry the substrate-arm
+      contrast, the two judges agree on 52/60. Full distribution in Appendix&nbsp;A.1 of the report; replay it
+      with <code>harness/recheck_judge.py</code>.</p>
     </div>
   </section>
 
@@ -693,7 +694,7 @@
     <div class="wrap">
       <div class="gap-wrap">
         <div>
-          <h2><span class="lbl">The live gap</span>Four figures, no chain</h2>
+          <h2><span class="lbl">The live gap</span> Four figures, no chain</h2>
           <p class="section-lead">Independent of the LLM runs, assembling the substrate exposed an
           epistemic-adequacy failure in the public model, present since its initial commit. Four
           liftoff-thrust figures coexist with nothing to reconcile them: no construct binds
@@ -729,7 +730,7 @@
 
   <section>
     <div class="wrap">
-      <h2 class="prose"><span class="lbl">Reproduce</span>Run it yourself</h2>
+      <h2 class="prose"><span class="lbl">Reproduce</span> Run it yourself</h2>
       <p class="section-lead prose">The harness re-runs the probe against the Anthropic API with the same
       prompts, schemas, and judge rubric. Hosted models are non-deterministic and single-run per cell,
       so cell-level rates track the reported figures rather than match them exactly.</p>

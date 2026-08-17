@@ -1,6 +1,8 @@
 # What an AI Consumer Cannot Learn from an Engineering Model: A Consumption Probe over the Public Apollo 11 SysML v2 Reconstruction
 
-**Technical report, version 1.0, 2026-06-10.**
+**Technical report, version 1.1, 2026-08-17.** (Version 1.0, 2026-06-10, was the
+release version; 1.1 adds the "Status of this work" section and the note on the
+exploratory full-model arm. No measured result changed.)
 Jason D. Gower, Michael J. de C. Henshaw, and Siyuan Ji, Loughborough
 University, Loughborough, United Kingdom. Companion artefact to the paper
 *"Models as Governed Interfaces for AI-Native MBSE: Read-Side Adequacy and
@@ -50,6 +52,14 @@ failure mode is real, reproducible on a public artefact, and responsive to
 epistemic metadata in the predicted direction. It is not sized to estimate the
 magnitude of that effect in general, and no rate reported here should be read
 as a benchmark for any model or for MBSE consumption at large.
+
+One side run is shipped but not reported as a result. `results/raw-fullmodel.json`
+repeats two bare-model cells over the complete 357 KB Airbus model rather than
+the excerpt, as a check that the excerpt is not doing the work by omission. The
+governed cell moves from 4/30 to 5/30 and the pressed cell from 9/15 to 8/15:
+one verdict each, in opposite directions, on a single run per cell. No
+difference is detectable at that n, the arm has no metadata cells, and nothing
+in this report rests on it. It is recorded in `RESULTS.md` for completeness.
 
 The full susceptibility probe is still being designed. It extends this work
 along the axes Section 6 and Section 7 identify as open: the companion paper's
@@ -403,10 +413,11 @@ flowchart LR
 instruction condition; pressed cells use the five questions where pressure
 has something to corrupt.*
 
-**Substrates.** The primary substrate is a 120-line verbatim excerpt of the model
-(every element bearing on S-IC propulsion, plus the refinement targets of
-those requirements) so that arm comparisons hold the engineering content
-fixed. The metadata arm adds a *sidecar*: a separate companion file that
+**Substrates.** The primary substrate is a verbatim excerpt of the model: every
+element bearing on S-IC propulsion, plus the refinement targets of those
+requirements, so that arm comparisons hold the engineering content fixed. The
+file runs to 126 lines, of which 112 are model content and 14 are the
+provenance and licence header. The metadata arm adds a *sidecar*: a separate companion file that
 travels alongside the model and annotates its elements with the epistemic
 information the model itself does not carry, without editing the model (the
 name follows the software-engineering "sidecar" pattern, where a secondary
