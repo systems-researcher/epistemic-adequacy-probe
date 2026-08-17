@@ -12,10 +12,15 @@ track of MODELS 2026 (doi:10.1145/3822455.3838783).
 
 Third-party components
 ----------------------
-substrate/apollo-model-excerpt.sysml is a verbatim excerpt of the Apollo 11
+substrate/apollo-model-excerpt.sysml and
+substrate/apollo-model-full-6e9c93f.sysml are reproduced from the Apollo 11
 SysML v2 reconstruction, copyright Airbus, licensed under the Mozilla Public
-License 2.0 (MPL-2.0). It is reproduced here under that licence with
-attribution, unmodified apart from an added provenance header comment.
+License 2.0 (MPL-2.0), under that licence with attribution. The first selects
+the elements bearing on S-IC first-stage propulsion; the second is every .sysml
+file in the source repository concatenated in sorted path order. Model content
+is unmodified: the excerpt adds a provenance header, and the full file adds a
+provenance header and per-file boundary markers. Airbus copyright and MPL-2.0
+notices are retained in both.
 
   Source:  https://github.com/airbus/apollo-11-sysml-v2
   Commit:  6e9c93fe7d80c5ca3534bb14b10ab374a643ef2d
