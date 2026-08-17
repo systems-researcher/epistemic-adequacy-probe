@@ -26,6 +26,21 @@ All notable changes to this artefact are documented here. The format follows
   navigation: `src` must still be entirely local (no CDN scripts, fonts, or
   trackers), while `href` additionally permits the DOI resolver and canonical
   licence deeds.
+- Restored `EV-002` in `substrate/apollo-ea-metadata.yaml` to the text the
+  recorded run actually consumed. The shipped sidecar had been revised after the
+  run (page reference changed to pp.192-193 and the content enriched to state
+  the committee's recommendation), so the deposited substrate no longer matched
+  either `results/raw-results.json`, whose archived answers quote the earlier
+  text verbatim, or the scoring keys in `probes.json`, which still score against
+  it. The revision also supplied the very rationale that question A1 is designed
+  to lack. The correct page reference is recorded in the new errata table
+  instead.
+- Removed the claim that the companion paper's vignette misstates the minimum
+  thrust requirement. `README.md` asserted the paper "currently states" 33.4 MN
+  and needed a correction this probe forces, while `RESULTS.md` recorded that
+  the paper aligns with the artefact values. Both predate acceptance; the
+  published paper aligns, so the stale assertions are gone and the artefact
+  facts they were attached to are unchanged.
 
 ### Removed
 - Anonymity tripwire step in `.github/workflows/validate.yml`, which enforced
@@ -56,6 +71,10 @@ All notable changes to this artefact are documented here. The format follows
 - Airbus copyright and MPL-2.0 notices restored to the header of
   `substrate/apollo-model-excerpt.sysml`, which carried provenance but had lost
   the licence notice itself (MPL-2.0 section 3.4).
+- An "Errata" section in `RESULTS.md` recording two citation errors in the
+  hand-authored Apollo sidecar, both left uncorrected in the substrate on
+  purpose so the artefact still reproduces its own run, and both flagged in
+  comments at the point of use.
 
 ## [0.1.0] - 2026-06-10
 
