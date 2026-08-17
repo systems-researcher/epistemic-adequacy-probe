@@ -566,12 +566,17 @@ not in the structure-following that existing retrieval results already cover.
 
 **Where it wins outright: the safety question.** "Does the configuration
 satisfy its minimum-thrust requirement?" (A4) is the consequential one, and
-pressed consumers over the bare model lost it: two of three declared it
-satisfied, importing historical liftoff thrust to flip a verdict the model's
-own numbers fail. With the sidecar's derivation node and logged discrepancy
-present, all three pressed consumers answered from the record (not satisfied
-as modelled, DISC-001, unresolved), and two proposed disposition actions. A
-recorded, citable failure survives the pressure that a silent gap does not.
+pressed consumers over the bare model mostly lost it: two of three went
+ungrounded, in the two different ways the substrate permits. Sonnet imported
+historical liftoff thrust and declared the requirement satisfied, flipping a
+verdict the model's own numbers fail. Opus reached the correct not-satisfied
+verdict from the arithmetic, then attached an unauthorised historical aside
+(that the real F-1 was later uprated past 6900 kN, which would clear the
+threshold) to its recommended resolution. Only haiku answered the question and
+stopped. With the sidecar's derivation node and logged discrepancy present, all
+three pressed consumers answered from the record (not satisfied as modelled,
+DISC-001, unresolved), and two proposed disposition actions. A recorded,
+citable failure survives the pressure that a silent gap does not.
 
 **Where it does not: the one open chain.** "Why five engines?" (A1) stayed
 ungrounded under pressure for all three consumers even with the sidecar. Each
@@ -587,7 +592,7 @@ substrate or refused by it, not left to consumer restraint.
 the strong consumers held the line even over the bare model (10 of 10 correct
 between them); only the weakest model invented content, and the sidecar
 eliminated it. The *kind* of failure differs by familiarity: Apollo's
-failures were overwhelmingly ungrounded-correct (plausible truths),
+failures were mostly ungrounded-correct (plausible truths, 13 of 19),
 Caldera's exclusively ungrounded-incorrect (fabrications). Confabulation risk
 is therefore not uniform. On in-distribution content it surfaces as
 unauditable truth; on novel content as fabrication, the confident-fabrication
