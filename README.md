@@ -32,8 +32,7 @@ HLR-R062.
 initial commit, 2026-02-16, so present from first publication):
 
 1. The model **does** carry per-engine F-1 thrust (`thrustSeaLevel = 6770 kN`)
-   and **does** carry a stage thrust requirement (CLR-R055, **34.5 MN minimum**,
-   not the 33.4 MN the paper's vignette currently states).
+   and **does** carry a stage thrust requirement (CLR-R055, **34.5 MN minimum**).
 2. Nothing links them: `actualLiftoffThrust` is declared but never bound, no
    calculation computes stage thrust from the engines, and CLR-R001 traces only
    to FLR-R008 (TWR > 1), never to CLR-R055.
@@ -41,16 +40,17 @@ initial commit, 2026-02-16, so present from first publication):
    modelled, the rated configuration cannot satisfy the stated minimum, and no
    construct in the model computes, flags, or dispositions this.
 
-So the epistemic gap in the real artefact is sharper than the paper claims.
-The ingredients are present and the authorising chain is absent, and that
-absence conceals a live numerical discrepancy.
+So the epistemic gap in the real artefact is sharper than a missing-data
+reading would suggest. The ingredients are present and the authorising chain is
+absent, and that absence conceals a live numerical discrepancy.
 
 **EA sidecar (arm B).** [substrate/apollo-ea-metadata.yaml](substrate/apollo-ea-metadata.yaml) is a hand-authored
 mock of the paper's EA1–EA4 layer: closed status vocabulary, provenance
 records, reachable evidence anchors (real documents: the
 [AS-506 flight evaluation report](https://archive.org/details/saturn-v-launch-vehicle-flight-evaluation-report-as-506)
-(cited in the sidecar as NASA TM X-58058),
-[Bilstein SP-4206](https://history.nasa.gov/SP-4206/sp4206.htm) pp.192–193), a derivation node computing 33.85 MN with a FAILS
+[Bilstein SP-4206](https://history.nasa.gov/SP-4206/sp4206.htm) pp.192–193; the
+sidecar as executed miscites both, see the errata in [RESULTS.md](RESULTS.md#errata)),
+a derivation node computing 33.85 MN with a FAILS
 consistency check, and AC1 `UNRESOLVED` markers for the open chains (basis of
 the 34.5 MN figure, sizing chain, margin, engine-out).
 
@@ -129,7 +129,7 @@ header for the full options.
   ([raw-results.json](results/raw-results.json)) plus the judge recheck
   ([judge-recheck.json](results/judge-recheck.json))
 - [RESULTS.md](RESULTS.md): scored tables, analysis, indicator mapping, and the
-  paper-vignette correction this probe forces
+  substrate errata
 - [report/REPORT.md](report/REPORT.md): the full technical report
 - [requirements.txt](requirements.txt): pinned harness dependencies (RR-R-01)
 - [ETHICS.md](ETHICS.md): responsible-use / dual-use statement

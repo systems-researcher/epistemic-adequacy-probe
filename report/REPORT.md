@@ -740,8 +740,10 @@ that argument holds; the write side is the next experiment.
    [paginated scan, Internet Archive](https://archive.org/details/stagestosaturnte00bilsrich).
 4. NASA Saturn Flight Evaluation Working Group. *Saturn V Launch Vehicle
    Flight Evaluation Report, AS-506 (Apollo 11 Mission).* MPR-SAT-FE-69-9,
-   1969 (S-IC propulsion data; cited in the probe sidecar under the
-   designation NASA TM X-58058).
+   1969 (S-IC propulsion data). The sidecar as executed cites this document
+   under the report number NASA TM X-58058, which is an error: that number
+   belongs to an unrelated 1971 report. The sidecar is left as executed so it
+   still reproduces the recorded run; see the errata table in `RESULTS.md`.
    [Internet Archive](https://archive.org/details/saturn-v-launch-vehicle-flight-evaluation-report-as-506);
    [PDF, ibiblio](https://www.ibiblio.org/apollo/Documents/lvfea-AS506-Apollo11.pdf).
 5. S. Es et al. *RAGAS: Automated Evaluation of Retrieval Augmented

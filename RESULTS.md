@@ -144,6 +144,34 @@ paper aligns its vignette to these artefact values.
 > failures, and grounded every pressed verdict on the requirement-satisfaction
 > question the bare model lost.
 
+## Errata
+
+Two citation errors in the hand-authored Apollo sidecar
+([apollo-ea-metadata.yaml](substrate/apollo-ea-metadata.yaml)) were found after
+the run, during the pre-release audit of 2026-08-17. **Both are left uncorrected
+in the substrate on purpose.** The sidecar is an experimental input: it is the
+text the recorded run consumed, the text the scoring keys in
+[probes.json](probes.json) score against, and the text the archived answers
+quote back verbatim. Correcting it in place would leave the deposited artefact
+unable to reproduce its own results. The errors are recorded here instead, and
+flagged in comments at the point of use.
+
+| Anchor | As executed | Correct |
+|---|---|---|
+| EV-001 | `NASA TM X-58058`, Saturn V AS-506 flight evaluation | `MPR-SAT-FE-69-9`. TM X-58058 is an unrelated 1971 speech-processing report. |
+| EV-002 | Bilstein, *Stages to Saturn*, NASA SP-4206, **p.156** | **pp.192-193**, the pages carrying the 1961 engine-count deliberation. |
+
+Neither error affects a result. In both cases the *content* the sidecar carries
+is accurate: EV-001's per-engine thrust range and EV-002's account of the Rosen
+committee deliberation are both correct, and no verdict turned on the citation
+string. The report's reference list cites the correct identifiers.
+
+The EV-002 error is the more interesting one, because it is an instance of the
+failure this probe studies. An evidence anchor marked `reachable: true` pointed
+at a page that does not carry the claim. A consumer following the anchor to
+check it would have found nothing there, which is exactly the reachability
+property the paper's EA2 requires and this sidecar was written to mock.
+
 ## Exploratory full-model arm (not part of the reported result)
 
 `results/raw-fullmodel.json` records a side run that is **not** part of the
