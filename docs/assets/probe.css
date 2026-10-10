@@ -1,0 +1,17 @@
+/* Study-local. Not part of docs/assets/SHA256SUMS. */
+button[data-copy="bibtex"] {
+  font: 600 0.875rem/1.4 var(--sr-font-body);
+  color: var(--sr-petrol);
+  background: var(--sr-plate);
+  border: var(--sr-rule);
+  border-radius: var(--sr-radius);
+  padding: var(--sr-space-2) var(--sr-space-4);
+  cursor: pointer;
+}
+button[data-copy="bibtex"]:hover {
+  border-color: var(--sr-ink);
+}
+button[data-copy="bibtex"]:focus-visible {
+  outline: 2px solid var(--sr-petrol);
+  outline-offset: 2px;
+}
