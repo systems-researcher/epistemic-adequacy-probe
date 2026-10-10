@@ -128,6 +128,9 @@ header for the full options.
 - [results/](results/): raw per-question responses and verdicts
   ([raw-results.json](results/raw-results.json)) plus the judge recheck
   ([judge-recheck.json](results/judge-recheck.json))
+- [results/raw-fullmodel.json](results/raw-fullmodel.json): exploratory side
+  run over the complete Airbus model, explicitly not part of the reported
+  result (see [RESULTS.md](RESULTS.md#exploratory-full-model-arm-not-part-of-the-reported-result))
 - [RESULTS.md](RESULTS.md): scored tables, analysis, indicator mapping, and the
   substrate errata
 - [report/REPORT.md](report/REPORT.md): the full technical report

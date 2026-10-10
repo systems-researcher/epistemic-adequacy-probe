@@ -4,6 +4,26 @@ All notable changes to this artefact are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Rebuilt the landing page (`docs/index.html`) on the brandkit skeleton, with
+  the kit's shared assets self-hosted under `docs/assets/` (stylesheet, zoom
+  script, emblem, favicons, OFL font files). The findings and figures are the
+  ones already reported in 0.2.0. (`71598e7`, `bc60d9c`, `5ca0142`, `6436675`,
+  with follow-up layout fixes `1469011`, `33a0adf`, `7a38e12`, `a80e5e8`)
+
+### Added
+- A brandkit page-contract step in `.github/workflows/validate.yml`. It checks
+  `docs/index.html` against the kit contract (no page-level style block, no
+  literal colour in paint attributes, kit stylesheets first, skip link, one
+  `h1`, at most one annotation, shared kit assets present) without executing
+  checked-out repository code. Drift tripwire only; not a byte-identity check.
+  (`bbfa621`)
+- `.gitignore` entries for pipeline and session artifacts that are not part of
+  the artefact: `.superpowers/`, `docs/superpowers/`, `brainstorms/`, and
+  `.zcode/`. (`d182752`, `a9fe8fd`, `1e221c7`)
+
 ## [0.2.0] - 2026-08-17
 
 ### Changed
