@@ -14,8 +14,8 @@ authors:
     family-names: "Ji"
     orcid: "https://orcid.org/0000-0001-6139-3539"
     affiliation: "Loughborough University, Loughborough, United Kingdom"
-version: 0.2.0
-date-released: 2026-08-17
+version: 0.2.1
+date-released: 2026-10-10
 license:
   - MIT
   - CC-BY-4.0

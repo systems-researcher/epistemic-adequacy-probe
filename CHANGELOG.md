@@ -4,7 +4,7 @@ All notable changes to this artefact are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.1] - 2026-10-10
 
 ### Changed
 - Rebuilt the landing page (`docs/index.html`) on the brandkit skeleton, with
@@ -27,6 +27,10 @@ All notable changes to this artefact are documented here. The format follows
 - `.gitignore` entries for pipeline and session artifacts that are not part of
   the artefact: `.superpowers/`, `docs/superpowers/`, `brainstorms/`, and
   `.zcode/`. (`d182752`, `a9fe8fd`, `1e221c7`)
+
+### Fixed
+- The cite section's Copy BibTeX button renders as a styled chip (study-local
+  `docs/assets/probe.css`, kit tokens only) instead of browser-default.
 - Release-gate checks in `.github/workflows/validate.yml` now require the harness scripts, recorded result files, and substrate files, byte-compile the harness and parse the JSON with the stdlib (no harness execution), anchor the landing-page github allowlist at a host boundary, and scan for high-entropy `sk-` / `sk-ant-` token shapes with `.github` included.
 
 ## [0.2.0] - 2026-08-17
