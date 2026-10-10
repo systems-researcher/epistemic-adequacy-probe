@@ -1,7 +1,9 @@
 name: validate
 
 # Release gate (RR-B-15). Self-contained: inline bash + python3 stdlib only.
-# Does NOT execute checked-out repository code.
+# Does NOT execute checked-out repository code. py_compile (doraise, no exec)
+# and json.loads are static byte checks, not execution of harness code.
+# The gate does not import harness modules and does not call harness entry points.
 
 on:
   push:
@@ -19,8 +21,11 @@ jobs:
       - name: Forbidden content (secrets + leak sentinels)
         run: |
           set -euo pipefail
-          patterns='CONFIDENTIAL|BEGIN PRIVATE KEY|BEGIN OPENSSH PRIVATE KEY|BEGIN RSA PRIVATE KEY'
-          if grep -rIE "$patterns" . --exclude-dir=.git --exclude-dir=.github; then
+          patterns='CONFIDENTIAL|BEGIN PRIVATE KEY|BEGIN OPENSSH PRIVATE KEY|BEGIN RSA PRIVATE KEY|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}'
+          # Exempt only the pattern assignment line above. A token on any
+          # other line of this file, including a comment, still fails the job.
+          if grep -rIEn "$patterns" . --exclude-dir=.git \
+              | grep -vE '^\./\.github/workflows/validate\.yml:[0-9]+:[[:space:]]*patterns='; then
             echo "::error::Forbidden content found"; exit 1
           fi
           echo "OK: no leak sentinels"
@@ -30,13 +35,75 @@ jobs:
           set -euo pipefail
           required="README.md LICENSE.md COPYRIGHT NOTICE CHANGELOG.md \
                     RELEASE-INFO.txt CITATION.cff .gitignore \
-                    docs/index.html docs/.nojekyll probes.json"
+                    docs/index.html docs/.nojekyll probes.json \
+                    harness/run_probe.py harness/recheck_judge.py \
+                    harness/build_full_substrate.py \
+                    results/raw-results.json results/judge-recheck.json \
+                    results/raw-fullmodel.json \
+                    substrate/apollo-ea-metadata.yaml \
+                    substrate/caldera-ea-metadata.yaml \
+                    substrate/apollo-model-excerpt.sysml \
+                    substrate/caldera-model.sysml \
+                    substrate/apollo-model-full-6e9c93f.sysml"
           missing=0
           for f in $required; do
             if [ ! -f "$f" ]; then echo "::error::missing $f"; missing=1; fi
           done
           [ "$missing" -eq 0 ] || exit 1
           echo "OK: all required files present"
+
+      - name: Harness and recorded data are well-formed
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys, pathlib
+          import py_compile
+
+          def fail(msg):
+              print(f"::error::{msg}", file=sys.stderr)
+              sys.exit(1)
+
+          scripts = [
+              "harness/run_probe.py",
+              "harness/recheck_judge.py",
+              "harness/build_full_substrate.py",
+          ]
+          for path in scripts:
+              try:
+                  py_compile.compile(path, doraise=True)
+              except py_compile.PyCompileError as exc:
+                  fail(f"{path} failed to compile: {exc}")
+
+          json_files = {
+              "probes.json": dict,
+              "results/raw-results.json": list,
+              "results/judge-recheck.json": dict,
+              "results/raw-fullmodel.json": list,
+          }
+          for path, kind in json_files.items():
+              try:
+                  data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+              except json.JSONDecodeError as exc:
+                  fail(f"{path} is not valid JSON: {exc}")
+              if not isinstance(data, kind):
+                  fail(f"{path} top-level type is {type(data).__name__}, expected {kind.__name__}")
+
+          sidecars = [
+              "substrate/apollo-ea-metadata.yaml",
+              "substrate/caldera-ea-metadata.yaml",
+          ]
+          for path in sidecars:
+              try:
+                  text = pathlib.Path(path).read_text(encoding="utf-8")
+              except UnicodeDecodeError as exc:
+                  fail(f"{path} is not UTF-8: {exc}")
+              if not text.strip():
+                  fail(f"{path} is empty")
+              if not any(line.startswith("elements:") for line in text.splitlines()):
+                  fail(f"{path} has no column-0 elements: line")
+
+          print("OK: harness and recorded data well-formed")
+          PY
 
       - name: Version agreement (single source of truth)
         run: |
@@ -77,7 +144,7 @@ jobs:
           # Navigation links: the repo, its own Pages site, persistent identifiers
           # (doi.org resolver), and canonical licence deeds.
           if grep -oE 'href="https?://[^"]+"' docs/index.html \
-               | grep -vE 'github\.com/systems-researcher|systems-researcher\.github\.io|^href="https://doi\.org/|^href="https://creativecommons\.org/licenses/|^href="https://www\.mozilla\.org/en-US/MPL/'; then
+               | grep -vE '^href="https?://github\.com/systems-researcher(/|["?#])|^href="https?://systems-researcher\.github\.io(/|["?#])|^href="https://doi\.org/|^href="https://creativecommons\.org/licenses/|^href="https://www\.mozilla\.org/en-US/MPL/'; then
             echo "::error::landing page links to an unapproved host"; exit 1
           fi
           echo "OK: landing page self-contained"

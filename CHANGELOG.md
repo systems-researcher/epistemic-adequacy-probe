@@ -23,6 +23,7 @@ All notable changes to this artefact are documented here. The format follows
 - `.gitignore` entries for pipeline and session artifacts that are not part of
   the artefact: `.superpowers/`, `docs/superpowers/`, `brainstorms/`, and
   `.zcode/`. (`d182752`, `a9fe8fd`, `1e221c7`)
+- Release-gate checks in `.github/workflows/validate.yml` now require the harness scripts, recorded result files, and substrate files, byte-compile the harness and parse the JSON with the stdlib (no harness execution), anchor the landing-page github allowlist at a host boundary, and scan for high-entropy `sk-` / `sk-ant-` token shapes with `.github` included.
 
 ## [0.2.0] - 2026-08-17
 
