@@ -1,0 +1,26 @@
+# sha256 manifest for the shared kit assets under docs/assets/. The data-line
+# set is the closed tuple named in the workflow step.
+# Baseline pin of the bytes already in the tree at the kit-asset-drift-guard
+# commit. Not a kit sync.
+# Refresh: only in a deliberate kit-sync commit. Copy the updated asset
+# bytes in, then regenerate the data lines below this header in the same
+# commit (keep this header verbatim). Do not edit an asset without updating
+# its line, and do not update a line without the matching asset change. A
+# kit sync that changes shared-set membership must also update the closed
+# 15-name tuple in the workflow step, in the same commit. Study-local files
+# (og.png, the NASA hero) are not listed and must not be added here.
+657cac47f23a49190cb9de269db25aa575426d3286bd70841744a9bfe4ffc676  tokens.css
+9fef8c427ddf4255124db8d05777233cd0a22afcb0101fc20effdd3bc8b4e3ca  sr-site.css
+c412b63ea0513452dda680c97ff4522f5f352d1d158e69691d065d7edb8df29e  sr-zoom.js
+c73a4d7d1681f7b56e5f01408f150d989efc6a8453b43f629d79b148aa0cb7ab  sr-emblem.svg
+9b51bf290fd3a9326129ab67d0e550516ee785d19e658f53504f1197af8f52dd  favicon.ico
+0a4a296a87eceda79d26d4d3bc8f8cf3152a1628f5ef9f4982a4d8f9ec4d0b0a  favicon-32x32.png
+879f5f046f0a2ebb633539732940f41cc5189952d060444cc371178aaa0617b6  apple-touch-icon.png
+fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb  fonts/eb-garamond-latin-400-italic.woff2
+912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d  fonts/eb-garamond-latin-400-normal.woff2
+6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28  fonts/eb-garamond-latin-600-normal.woff2
+6de912e531b6c98084f1b2d5e5a91bad77be4e68bc4e396e43c46fc435e5f3d9  fonts/ibm-plex-sans-latin-400-italic.woff2
+3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e  fonts/ibm-plex-sans-latin-400-normal.woff2
+8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f  fonts/ibm-plex-sans-latin-600-normal.woff2
+f03c8eda63076cd52317dcd40aa04db8472d4cb592dfaafa385129dfdafc7f9c  fonts/OFL-EB-Garamond.txt
+d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd  fonts/OFL-IBM-Plex-Sans.txt

@@ -240,3 +240,97 @@ jobs:
               sys.exit(1)
           print("OK: docs/ meets the brandkit page contract")
           PY
+
+      - name: Kit asset byte-identity (docs/assets)
+        # The manifest changes only in a deliberate kit-sync commit. This step
+        # checks bytes against the manifest and does not decide whether the
+        # commit was a kit sync.
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, re, sys
+
+          MANIFEST = pathlib.Path("docs/assets/SHA256SUMS")
+          ROOT = pathlib.Path("docs/assets")
+          CLOSED = (
+              "tokens.css",
+              "sr-site.css",
+              "sr-zoom.js",
+              "sr-emblem.svg",
+              "favicon.ico",
+              "favicon-32x32.png",
+              "apple-touch-icon.png",
+              "fonts/eb-garamond-latin-400-italic.woff2",
+              "fonts/eb-garamond-latin-400-normal.woff2",
+              "fonts/eb-garamond-latin-600-normal.woff2",
+              "fonts/ibm-plex-sans-latin-400-italic.woff2",
+              "fonts/ibm-plex-sans-latin-400-normal.woff2",
+              "fonts/ibm-plex-sans-latin-600-normal.woff2",
+              "fonts/OFL-EB-Garamond.txt",
+              "fonts/OFL-IBM-Plex-Sans.txt",
+          )
+          LINE = re.compile(r"^[0-9a-f]{64}  \S+$")
+
+          def err(msg):
+              print(f"::error::{msg}", file=sys.stderr)
+
+          if not MANIFEST.is_file():
+              err("kit asset manifest missing: docs/assets/SHA256SUMS")
+              sys.exit(1)
+          try:
+              text = MANIFEST.read_text(encoding="utf-8")
+          except UnicodeDecodeError:
+              err("kit asset manifest is not UTF-8: docs/assets/SHA256SUMS")
+              sys.exit(1)
+
+          errors = []
+          seen = {}
+          root_resolved = ROOT.resolve()
+          for raw in text.splitlines():
+              if not raw.strip() or raw.lstrip()[:1] == "#":
+                  continue
+              if not LINE.match(raw):
+                  errors.append(f"kit asset manifest: malformed line: {raw}")
+                  continue
+              digest, rel = raw.split("  ", 1)
+              if "\\" in rel or rel.startswith("/") or pathlib.PurePosixPath(rel).is_absolute():
+                  errors.append(f"kit asset manifest: path escapes docs/assets: {rel}")
+                  continue
+              candidate = pathlib.Path("docs/assets", rel)
+              try:
+                  resolved = candidate.resolve()
+              except OSError:
+                  errors.append(f"kit asset manifest: path escapes docs/assets: {rel}")
+                  continue
+              if root_resolved != resolved and root_resolved not in resolved.parents:
+                  errors.append(f"kit asset manifest: path escapes docs/assets: {rel}")
+                  continue
+              if rel in seen:
+                  errors.append(f"kit asset manifest: duplicate path: {rel}")
+                  continue
+              seen[rel] = digest
+
+          for rel in CLOSED:
+              if rel not in seen:
+                  errors.append(f"kit asset manifest: missing entry for {rel}")
+          for rel in seen:
+              if rel not in CLOSED:
+                  errors.append(f"kit asset manifest: unexpected entry {rel}")
+
+          for rel, digest in seen.items():
+              if rel not in CLOSED:
+                  continue
+              target = pathlib.Path("docs/assets", rel)
+              if not target.is_file():
+                  errors.append(f"kit asset digest: missing file docs/assets/{rel}")
+                  continue
+              actual = hashlib.sha256(target.read_bytes()).hexdigest()
+              if actual != digest:
+                  errors.append(f"kit asset digest mismatch: docs/assets/{rel}")
+
+          if errors:
+              for msg in errors:
+                  err(msg)
+              sys.exit(1)
+          print("OK: kit asset bytes match docs/assets/SHA256SUMS")
+          PY

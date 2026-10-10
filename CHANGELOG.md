@@ -20,6 +20,10 @@ All notable changes to this artefact are documented here. The format follows
   `h1`, at most one annotation, shared kit assets present) without executing
   checked-out repository code. Drift tripwire only; not a byte-identity check.
   (`bbfa621`)
+- A sha256 manifest (`docs/assets/SHA256SUMS`) for the 15 shared kit assets,
+  and a step in `.github/workflows/validate.yml` that fails the release gate
+  when any of those files disagrees with the manifest. The manifest changes
+  only in a deliberate kit-sync commit.
 - `.gitignore` entries for pipeline and session artifacts that are not part of
   the artefact: `.superpowers/`, `docs/superpowers/`, `brainstorms/`, and
   `.zcode/`. (`d182752`, `a9fe8fd`, `1e221c7`)
